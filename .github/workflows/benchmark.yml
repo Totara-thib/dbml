@@ -1,11 +1,11 @@
 name: Benchmark
 
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     branches: [master]
     types: [opened, synchronize]
-    paths:
-      - "packages/dbml-parse/**"
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   benchmark:
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       matrix:

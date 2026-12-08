@@ -1,6 +1,9 @@
 name: Deploy DBML Homepage with Playground to GitHub Pages
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [tmp-ci-run]
 
 permissions:
   contents: read
@@ -8,7 +11,7 @@ permissions:
 jobs:
   build:
     name: Build Homepage and Playground
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4
@@ -72,6 +75,7 @@ jobs:
           path: dbml-homepage/build
 
   deploy:
+    if: false # probe: never deploy from the fork
     name: Deploy to GitHub Pages
     needs: build
 
@@ -85,7 +89,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
 
     steps:
       - name: Deploy to GitHub Pages

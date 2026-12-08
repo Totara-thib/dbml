@@ -1,12 +1,11 @@
 name: Build DBML Homepage with Playground
 
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     branches:
       - master
-    paths:
-      - 'dbml-homepage/**'
-      - 'dbml-playground/**'
 
 permissions:
   contents: read
@@ -14,7 +13,7 @@ permissions:
 jobs:
   build:
     name: Build Homepage and Playground
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4

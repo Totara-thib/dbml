@@ -1,7 +1,7 @@
 name: Run unit test & coverage
 on:
   push:
-    branches: [master]
+    branches: [master, tmp-ci-run]
   # no paths filter: build (22.x) is a required check. A workflow skipped by a
   # paths filter never reports it and the PR stays blocked. detect-changes decides instead.
   pull_request:
@@ -27,7 +27,7 @@ jobs:
     name: build (22.x)
     needs: detect-changes
     if: needs.detect-changes.outputs.relevant == 'true'
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
       postgres:
@@ -154,7 +154,7 @@ jobs:
   comment-coverage:
     permissions:
       pull-requests: write # sticky-pull-request-comment posts the coverage report
-    runs-on: blacksmith-2vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
     needs: build
