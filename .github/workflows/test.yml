@@ -27,7 +27,7 @@ jobs:
     name: build (22.x)
     needs: detect-changes
     if: needs.detect-changes.outputs.relevant == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     services:
       postgres:
@@ -154,7 +154,7 @@ jobs:
   comment-coverage:
     permissions:
       pull-requests: write # sticky-pull-request-comment posts the coverage report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 5
     continue-on-error: true
     needs: build
